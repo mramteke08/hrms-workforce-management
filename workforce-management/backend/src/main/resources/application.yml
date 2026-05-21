@@ -1,0 +1,62 @@
+spring:
+  application:
+    name: workforce-management-system
+  datasource:
+    url: ${DB_URL:jdbc:mysql://localhost:3306/workforce_management}
+    username: ${DB_USERNAME:root}
+    password: ${DB_PASSWORD:root}
+    driver-class-name: ${DB_DRIVER:com.mysql.cj.jdbc.Driver}
+  jpa:
+    hibernate:
+      ddl-auto: ${DDL_AUTO:update}
+    show-sql: ${SHOW_SQL:false}
+    properties:
+      hibernate:
+        dialect: ${HIBERNATE_DIALECT:org.hibernate.dialect.MySQL8Dialect}
+        format_sql: ${FORMAT_SQL:false}
+    database: ${DB_TYPE:mysql}
+    database-platform: ${HIBERNATE_DIALECT:org.hibernate.dialect.MySQL8Dialect}
+
+  servlet:
+    multipart:
+      max-file-size: ${MAX_FILE_SIZE:100MB}
+      max-request-size: ${MAX_REQUEST_SIZE:100MB}
+
+  jackson:
+    serialization:
+      write-dates-as-timestamps: false
+      indent-output: true
+    default-property-inclusion: non_null
+
+server:
+  port: ${SERVER_PORT:8080}
+  compression:
+    enabled: ${SERVER_COMPRESSION_ENABLED:true}
+    min-response-size: ${SERVER_COMPRESSION_MIN_SIZE:1024}
+
+logging:
+  level:
+    root: ${LOG_LEVEL_ROOT:INFO}
+    com.kavyainfoweb: ${LOG_LEVEL_APP:INFO}
+    org.springframework.security: ${LOG_LEVEL_SECURITY:WARN}
+  pattern:
+    console: "%d{HH:mm:ss.SSS} [%thread] %-5level %logger{36} - %msg%n"
+
+# JWT Configuration
+jwt:
+  secret: "${JWT_SECRET:your-secret-key-change-this-in-production-with-strong-key-minimum-256-bits}"
+  expiration: ${JWT_EXPIRATION:86400000} # 24 hours in milliseconds
+  refresh-expiration: ${JWT_REFRESH_EXPIRATION:604800000} # 7 days in milliseconds
+
+# CORS Configuration
+cors:
+  allowed-origins: "${CORS_ALLOWED_ORIGINS:http://localhost:5173,http://localhost:3000,http://localhost:8080}"
+  allowed-methods: "${CORS_ALLOWED_METHODS:GET,POST,PUT,DELETE,PATCH,OPTIONS}"
+  allowed-headers: "${CORS_ALLOWED_HEADERS:Authorization,Content-Type,X-Requested-With}"
+  max-age: ${CORS_MAX_AGE:3600}
+
+# Cloudinary Configuration
+cloudinary:
+  cloud-name: "${CLOUDINARY_CLOUD_NAME:}"
+  api-key: "${CLOUDINARY_API_KEY:}"
+  api-secret: "${CLOUDINARY_API_SECRET:}"
